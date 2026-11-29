@@ -1,0 +1,12 @@
+{
+  "name": "site-alexandre-netto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da Alexandre Netto Band (site estático)",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

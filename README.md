@@ -11,3 +11,10 @@ Site estático (HTML, CSS e JavaScript puros), sem banco de dados.
 - `.htaccess`: HTTPS obrigatório e cache (Hostinger/Apache)
 
 Publicação: a Hostinger puxa este repositório para a pasta `public_html`.
+
+## Publicação como app Node.js na Hostinger
+
+Se a Hostinger pedir um `package.json` (fluxo de apps Node.js / frameworks), use:
+
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
