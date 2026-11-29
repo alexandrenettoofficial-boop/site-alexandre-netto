@@ -3,7 +3,7 @@ import { cpSync, rmSync, mkdirSync, existsSync } from 'node:fs';
 const out = 'dist';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
-for (const item of ['index.html', 'assets', '.htaccess', 'robots.txt']) {
+for (const item of ['index.html', 'assets', '.htaccess', 'robots.txt', 'sitemap.xml']) {
   if (existsSync(item)) cpSync(item, `${out}/${item}`, { recursive: true });
 }
 console.log('Site copiado para dist/');
