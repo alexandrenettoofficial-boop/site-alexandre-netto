@@ -62,6 +62,7 @@ h1,h2,h3,h4{line-height:1.2}
 .anb-ticker-wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .anb-mobile{display:none!important}
 .anb-swipe::-webkit-scrollbar{display:none}
+.anb-swipe{position:relative}
 @supports (animation-timeline: view()){
 @keyframes anbRise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 .anb-reveal{animation:anbRise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
@@ -70,17 +71,26 @@ h1,h2,h3,h4{line-height:1.2}
 @media (max-width: 767px){
 .anb-desktop{display:none!important}
 .anb-mobile{display:flex!important}
-.anb-sec{padding-top:56px!important;padding-bottom:56px!important;gap:28px!important}
+.anb-sec{padding-top:64px!important;padding-bottom:64px!important;gap:32px!important}
 .anb-h1{font-size:clamp(30px,8.6vw,38px)!important;line-height:1.1!important}
 .anb-h2{font-size:clamp(26px,7.4vw,32px)!important}
-.anb-hero{padding-top:28px!important;gap:24px!important}
+.anb-hero{padding-top:8px!important;gap:0!important;flex-direction:column!important;align-items:stretch!important}
+.anb-hero-media{order:-1}
+.anb-hero-text{align-items:center;text-align:center;margin-top:-20px;position:relative;z-index:2}
+.anb-pills{justify-content:center}
+.anb-pills > span{font-size:11px!important;letter-spacing:2px!important;padding:8px 14px!important}
+.anb-hero-lead{margin-left:auto!important;margin-right:auto!important}
+.anb-trust{justify-content:center}
 .anb-hero-text{padding-bottom:0!important;gap:16px!important}
 .anb-hero-lead{font-size:16px!important}
 .anb-hero-media{max-width:360px;margin:0 auto}
 .anb-cta-row > a{flex:1 1 100%;text-align:center}
 .anb-trust{gap:8px!important}.anb-trust > *{font-size:12px!important;padding:6px 10px!important}
 .anb-swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-24px;margin-right:-24px;padding:4px 24px 8px;scrollbar-width:none;overscroll-behavior-x:contain}
-.anb-swipe > *{flex:0 0 84%;scroll-snap-align:center;min-width:0}
+.anb-swipe > *{flex:0 0 80%;scroll-snap-align:center;min-width:0}
+.anb-head{align-items:center;text-align:center;margin-left:auto;margin-right:auto}
+.anb-head .anb-kicker::after{content:"";width:28px;height:1px;background:#E2AE4F;flex:none}
+.anb-hint{justify-content:center}
 .anb-hint{display:flex!important}
 .anb-rep{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 .anb-rep > *{min-height:60px!important;padding:12px 14px!important}
@@ -139,7 +149,10 @@ h1,h2,h3,h4{line-height:1.2}
   <!-- Hero -->
   <section class="anb-hero" id="inicio" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 48px">
     <div class="anb-hero-text" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 88px">
-      <p class="anb-kicker" style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E2AE4F; font-weight: 600">Country americano ao vivo · Pubs · Eventos · Festas</p>
+      <div class="anb-pills" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border: 1px solid #6B5440; border-radius: 999px; background: rgba(22,16,12,0.88); font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: #E2AE4F; font-weight: 600; white-space: nowrap">Country americano ao vivo</span>
+        <span style="display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border: 1px solid #6B5440; border-radius: 999px; background: rgba(22,16,12,0.88); font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: #E2AE4F; font-weight: 600; white-space: nowrap">Pubs<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #6B5440; display: block"></span>Eventos<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #6B5440; display: block"></span>Festas</span>
+      </div>
       <h1 class="anb-h1" style="margin: 0; font-family: Rye, serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.08; color: #F7EBD5">Seu evento merece o melhor da música Country Americana!</h1>
       <p class="anb-hero-lead" style="margin: 0; font-size: 19px; color: #D8C8AE; max-width: 34em">Do honky-tonk às baladas que todo mundo canta junto: o melhor da música americana, com uma formação do tamanho certo para o seu palco.</p>
       <div class="anb-cta-row" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
@@ -218,13 +231,13 @@ h1,h2,h3,h4{line-height:1.2}
 
   <!-- Formações -->
   <section class="anb-sec" id="formacoes" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+      <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
         <p class="anb-kicker" style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E2AE4F; font-weight: 600">Formações</p>
         <h2 class="anb-h2" style="margin: 0; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.15; color: #F7EBD5">Uma banda para cada tamanho de evento</h2>
         <p style="margin: 0; color: #D8C8AE">Do pub intimista ao palco grande, você escolhe a formação e a gente entrega o show.</p>
       </div>
-      <p class="anb-hint" style="display: none; align-items: center; gap: 8px; margin: -14px 0 0; font-size: 13px; color: #A8927A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"></path><path d="M14 7 L19 12 L14 17"></path></svg>Arraste para o lado</p>
-      <div class="anb-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+      <p class="anb-hint" style="display: none; align-items: center; gap: 8px; margin: -14px 0 0; font-size: 13px; color: #A8927A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"></path><path d="M14 7 L19 12 L14 17"></path></svg>Arraste para os lados</p>
+      <div class="anb-swipe" id="anb-form-swipe" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
 
         <article class="anb-card anb-lift anb-reveal" style="background: #1E150F; border: 1px solid #3A2A1E; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
@@ -280,7 +293,7 @@ h1,h2,h3,h4{line-height:1.2}
   <!-- Eventos -->
   <section id="eventos" style="background: #1E150F; border-top: 1px solid #3A2A1E; border-bottom: 1px solid #3A2A1E">
     <div class="anb-sec" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 48px; display: flex; flex-direction: column; gap: 48px">
-    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+    <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
       <p class="anb-kicker" style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E2AE4F; font-weight: 600">Onde a gente toca</p>
       <h2 class="anb-h2" style="margin: 0; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.15; color: #F7EBD5">Pubs, eventos e festas</h2>
     </div>
@@ -305,7 +318,7 @@ h1,h2,h3,h4{line-height:1.2}
     </div>
 
     <!-- Festas da região -->
-    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+    <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
       <h3 style="margin: 0; font-family: 'Zilla Slab', serif; font-size: 30px; color: #F7EBD5">Eventos e festas da região</h3>
       <p style="margin: 0; color: #D8C8AE">Só em 2026, a banda passou por algumas das principais festas do Sul de Santa Catarina.</p>
     </div>
@@ -410,7 +423,7 @@ h1,h2,h3,h4{line-height:1.2}
 
       <!-- Eventos particulares -->
       <div style="display: flex; flex-direction: column; gap: 24px">
-        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+        <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
           <h3 style="margin: 0; font-family: 'Zilla Slab', serif; font-size: 30px; color: #F7EBD5">Eventos particulares e de marcas</h3>
           <p style="margin: 0; color: #D8C8AE">Eventos corporativos, ativações de marca, aniversários, casamentos e festas temáticas para quem quer uma trilha sonora diferente de tudo.</p>
         </div>
@@ -437,7 +450,7 @@ h1,h2,h3,h4{line-height:1.2}
 
   <!-- Repertório -->
   <section class="anb-sec" id="repertorio" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+      <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
         <p class="anb-kicker" style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E2AE4F; font-weight: 600">Repertório</p>
         <h2 class="anb-h2" style="margin: 0; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.15; color: #F7EBD5">O melhor da música americana</h2>
         <p style="margin: 0; color: #D8C8AE">Country clássico, country moderno, os grandes nomes da música americana e músicas autorais.</p>
@@ -457,7 +470,7 @@ h1,h2,h3,h4{line-height:1.2}
   <!-- Vídeos -->
   <section id="videos" style="background: #1E150F; border-top: 1px solid #3A2A1E; border-bottom: 1px solid #3A2A1E">
     <div class="anb-sec" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+    <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
       <p class="anb-kicker" style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E2AE4F; font-weight: 600">Ao vivo</p>
       <h2 class="anb-h2" style="margin: 0; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.15; color: #F7EBD5">Veja e ouça a banda</h2>
     </div>
@@ -487,7 +500,7 @@ h1,h2,h3,h4{line-height:1.2}
 
   <!-- Depoimentos -->
   <section class="anb-sec" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+      <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
         <p class="anb-kicker" style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E2AE4F; font-weight: 600">Quem trabalha com a gente</p>
         <h2 class="anb-h2" style="margin: 0; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.15; color: #F7EBD5">O que dizem da banda</h2>
       </div>
@@ -517,7 +530,7 @@ h1,h2,h3,h4{line-height:1.2}
   <!-- Como contratar -->
   <section style="background: #1E150F; border-top: 1px solid #3A2A1E">
     <div class="anb-sec" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
-    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+    <div class="anb-head" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
       <p class="anb-kicker" style="margin: 0; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E2AE4F; font-weight: 600">Como contratar</p>
       <h2 class="anb-h2" style="margin: 0; font-family: 'Zilla Slab', serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.15; color: #F7EBD5">Três passos até o show</h2>
     </div>
@@ -599,6 +612,9 @@ h1,h2,h3,h4{line-height:1.2}
     var tx=null;gal.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
     gal.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40)go(idx+(dx<0?1:-1))});
   }
+  // formações: abrir centralizado no card do meio (Banda)
+  var fs=document.getElementById('anb-form-swipe');
+  if(fs&&fs.children[1]){requestAnimationFrame(function(){if(fs.scrollWidth>fs.clientWidth+4){var c=fs.children[1];fs.scrollLeft=c.offsetLeft-(fs.clientWidth-c.offsetWidth)/2}})}
   // vídeos: tocam só quando aparecem na tela
   var vids=document.querySelectorAll('video[data-auto]');
   vids.forEach(function(v){v.muted=true});
